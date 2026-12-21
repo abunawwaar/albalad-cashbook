@@ -8,12 +8,27 @@
   <meta name="apple-mobile-web-app-title" content="Al-Balad">
   <meta name="theme-color" content="#0a1f44">
   <title>Al-Balad Cash Book</title>
+
+  <!-- Connects the PWA manifest & icon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/PqbwrY8n/Al-Balad-logo-white.png">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/PqbwrY8n/Al-Balad-logo-white.png">
+
   <style>
     html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0a1f44; }
     iframe { width: 100%; height: 100%; border: none; display: block; }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbwl5M0QOHqSXGT1Ocn8-KyEhm-VKGuVtR4xx2dn0hiHIJaFoLXKea8hglUO8qv5Jkidyg/exec" allow="clipboard-read; clipboard-write"></iframe>
+  <iframe src="https://script.google.com/macros/s/AKfycby3AxsdIg7CgMsZgdI5uZU115YhNlavNmH5wfDTvO_1GAcM6KROsv_xU3FM1ccwWxE5oA/exec" allow="clipboard-read; clipboard-write"></iframe>
+
+  <!-- Registers the Service Worker so Chrome/Edge allows Install -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function(err) {
+        console.log('SW failed:', err);
+      });
+    }
+  </script>
 </body>
 </html>
